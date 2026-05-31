@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bonne Fête des Mères 💕</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rose:    #e8628a;
+      --rose-dk: #c44d72;
+      --blush:   #fde8ef;
+      --mauve:   #7a3f58;
+      --cream:   #fff8f4;
+      --gold:    #e8a87c;
+    }
+
+    html, body { height: 100%; overflow-x: hidden; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--cream);
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      position: relative;
+      padding: 2rem 0;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 20%, rgba(232,98,138,0.10) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 80%, rgba(232,168,124,0.12) 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 50%, rgba(253,232,239,0.5) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #hearts-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      background: white;
+      border-radius: 28px;
+      box-shadow:
+        0 4px 6px rgba(232,98,138,0.06),
+        0 20px 60px rgba(232,98,138,0.16),
+        0 0 0 1px rgba(232,98,138,0.08);
+      max-width: 520px;
+      width: calc(100% - 2rem);
+      margin: auto;
+      padding: 3rem 2.8rem 2.5rem;
+      text-align: center;
+      animation: card-in 1s cubic-bezier(.34,1.4,.64,1) both;
+    }
+
+    @keyframes card-in {
+      from { opacity: 0; transform: translateY(40px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 90px; height: 4px;
+      background: linear-gradient(90deg, var(--rose), var(--gold), var(--rose));
+      border-radius: 0 0 4px 4px;
+    }
+
+    .flowers {
+      font-size: 2.4rem;
+      letter-spacing: 6px;
+      margin-bottom: 1.4rem;
+      display: block;
+      animation: float 3.5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-7px); }
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.7rem, 5vw, 2.3rem);
+      color: var(--rose-dk);
+      line-height: 1.25;
+      margin-bottom: 0.3rem;
+      animation: fadein 0.8s 0.3s both;
+    }
+
+    h1 em { font-style: italic; color: var(--rose); }
+
+    .subtitle {
+      font-size: 0.88rem;
+      color: var(--gold);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 300;
+      margin-bottom: 1.8rem;
+      animation: fadein 0.8s 0.5s both;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 1.6rem;
+      animation: fadein 0.8s 0.6s both;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(232,98,138,0.35), transparent);
+    }
+    .divider span { font-size: 1rem; color: var(--rose); }
+
+    .message {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--mauve);
+      line-height: 1.95;
+      padding: 1.6rem 1.5rem;
+      background: var(--blush);
+      border-radius: 16px;
+      border-left: 3px solid var(--rose);
+      text-align: left;
+      margin-bottom: 2rem;
+      animation: fadein 0.8s 0.8s both;
+    }
+
+    .message p { margin-bottom: 1.1rem; }
+    .message p:last-child { margin-bottom: 0; }
+
+    .heart-big {
+      display: block;
+      font-size: 3rem;
+      margin: 0 auto 1.2rem;
+      animation: heartbeat 1.6s ease-in-out infinite, fadein 0.8s 1s both;
+    }
+
+    @keyframes heartbeat {
+      0%,100% { transform: scale(1); }
+      30%      { transform: scale(1.22); }
+      60%      { transform: scale(0.95); }
+      80%      { transform: scale(1.08); }
+    }
+
+    .signature {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--rose-dk);
+      animation: fadein 0.8s 1.1s both;
+      line-height: 1.8;
+    }
+
+    .signature strong {
+      display: block;
+      font-style: normal;
+      font-weight: 600;
+      font-size: 1.15rem;
+      margin-top: 0.4rem;
+      color: var(--rose-dk);
+      letter-spacing: 0.5px;
+    }
+
+    .petals-footer {
+      margin-top: 1.6rem;
+      font-size: 1.3rem;
+      letter-spacing: 6px;
+      opacity: 0.45;
+      animation: fadein 0.8s 1.3s both;
+    }
+
+    @keyframes fadein {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .sparkles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: 28px;
+      overflow: hidden;
+    }
+    .sparkles span {
+      position: absolute;
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      opacity: 0;
+      animation: sparkle-pop 4s ease-in-out infinite;
+    }
+    .sparkles span:nth-child(1){top:6%;left:10%;animation-delay:0s;background:var(--rose);}
+    .sparkles span:nth-child(2){top:10%;right:12%;animation-delay:1s;background:var(--gold);}
+    .sparkles span:nth-child(3){bottom:12%;left:8%;animation-delay:2s;background:var(--rose);}
+    .sparkles span:nth-child(4){bottom:8%;right:10%;animation-delay:0.5s;background:var(--gold);}
+    .sparkles span:nth-child(5){top:38%;right:5%;animation-delay:1.5s;width:4px;height:4px;background:var(--rose);}
+    .sparkles span:nth-child(6){top:32%;left:4%;animation-delay:2.5s;width:4px;height:4px;background:var(--gold);}
+
+    @keyframes sparkle-pop {
+      0%,100%{opacity:0;transform:scale(0);}
+      50%{opacity:1;transform:scale(1);}
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 2.2rem 1.4rem 2rem; }
+      .flowers { font-size: 1.9rem; }
+      .message { font-size: 0.95rem; padding: 1.2rem 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="hearts-canvas"></canvas>
+
+  <div class="card">
+    <div class="sparkles">
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+    </div>
+
+    <span class="flowers">🌸 💐 🌹</span>
+
+    <h1>Bonne Fête<br>des <em>Mères</em>, Maman</h1>
+    <p class="subtitle">Avec tout notre amour ❤️</p>
+
+    <div class="divider"><span>❀</span></div>
+
+    <div class="message">
+      <p>Aujourd'hui, nous voulons simplement te dire merci. Merci pour tout ce que tu fais, pour tous les sacrifices que tu as consentis pour nous, pour ton amour, ta patience et ta force. Tu es une femme admirable, une femme courageuse qui a toujours su tenir bon même dans les moments les plus difficiles.</p>
+
+      <p>Nous sommes tellement reconnaissants d'avoir une mère comme toi. Tu nous a appris la persévérance, le respect, la foi et l'amour. Même lorsque la vie t'a mise à l'épreuve, tu as continué d'avancer avec dignité et détermination. Ta force nous inspire chaque jour.</p>
+
+      <p>En cette journée spéciale, nous prions pour que Dieu continue de te bénir abondamment. Qu'Il te couvre de Son amour, qu'Il te protège et te guide dans chacun de tes pas, qu'Il restaure pleinement ta santé, qu'Il renouvelle tes forces et qu'Il remplisse ton cœur de paix, de joie et de bonheur. Que toutes les larmes que tu as versées soient remplacées par des sourires et que toutes les prières que tu portes dans ton cœur trouvent une réponse selon Sa volonté.</p>
+
+      <p>Sache qu'on t'aime profondément et que nous sommes fiers d'être tes enfants. Merci d'être cette mère exceptionnelle que Dieu nous a donnée. Que cette journée soit aussi belle que ton cœur.</p>
+
+      <p>Nous t'aimons très fort Maman ❤️🌹</p>
+    </div>
+
+    <span class="heart-big">❤️</span>
+
+    <div class="signature">
+      Avec tout notre amour,
+      <strong>Erika, Joyce et Joel 🥰</strong>
+    </div>
+
+    <div class="petals-footer">🌸 🌺 🌹 🌷 🌸</div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('hearts-canvas');
+    const ctx = canvas.getContext('2d');
+    const HEARTS = ['❤️','🧡','💛','💜','💗','💖','💓','💞','🩷','❣️'];
+    const particles = [];
+
+    function resize() {
+      canvas.width  = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    function spawn() {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: canvas.height + 30,
+        emoji: HEARTS[Math.floor(Math.random() * HEARTS.length)],
+        size: 16 + Math.random() * 26,
+        speedY: 1.0 + Math.random() * 1.6,
+        speedX: (Math.random() - 0.5) * 0.7,
+        opacity: 0,
+        life: 0,
+        maxLife: 200 + Math.random() * 140,
+        wobble: Math.random() * Math.PI * 2,
+        wobbleSpeed: 0.02 + Math.random() * 0.02,
+      });
+    }
+
+    let spawnTimer = 0;
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      spawnTimer++;
+      if (spawnTimer % 22 === 0) spawn();
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.life++;
+        p.y -= p.speedY;
+        p.x += p.speedX + Math.sin(p.wobble) * 0.5;
+        p.wobble += p.wobbleSpeed;
+
+        if (p.life < 30)                     p.opacity = p.life / 30;
+        else if (p.life > p.maxLife - 40)    p.opacity = (p.maxLife - p.life) / 40;
+        else                                  p.opacity = 1;
+
+        if (p.life >= p.maxLife || p.y < -40) { particles.splice(i, 1); continue; }
+
+        ctx.save();
+        ctx.globalAlpha = p.opacity * 0.82;
+        ctx.font = `${p.size}px serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(p.emoji, p.x, p.y);
+        ctx.restore();
+      }
+      requestAnimationFrame(animate);
+    }
+
+    // Pré-spawner des cœurs répartis sur l'écran au démarrage
+    for (let i = 0; i < 10; i++) {
+      spawn();
+      const p = particles[particles.length - 1];
+      p.y = Math.random() * window.innerHeight;
+      p.life = Math.floor(Math.random() * 80);
+    }
+
+    animate();
+  </script>
+</body>
+</html>
